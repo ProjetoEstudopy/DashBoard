@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Moderno</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2 class="logo">Dashboard</h2>
+        <ul>
+            <li class="active" data-target="overview">Visao Geral</li>
+            <li data-target="reports">Relatorios</li>
+            <li data-target="sales">Vendas</li>
+            <li>Usuarios</li>
+            <li>Configuracoes</li>
+        </ul>
+    </aside>
+
+    <main class="main">
+        <section id="section-overview" class="page-section active">
+            <header class="topbar">
+                <h2>Painel Geral</h2>
+                <button id="toggleTheme">🌙</button>
+            </header>
+
+            <section class="cards">
+                <div class="card">
+                    <h3>Faixa 1</h3>
+                    <input type="number" id="valA">
+                </div>
+
+                <div class="card">
+                    <h3>Faixa 2</h3>
+                    <input type="number" id="valB">
+                </div>
+
+                <div class="card">
+                    <h3>Faixa 3</h3>
+                    <input type="number" id="valC">
+                </div>
+
+                <div class="card">
+                    <h3>Restricao</h3>
+                    <input type="number" id="valD">
+                </div>
+            </section>
+
+            <div class="navb">
+                <button class="btn" onclick="salvarValores()">Salvar Valores</button>
+                <button class="btn" onclick="limparValores()">Limpar Valores</button>
+            </div>
+
+            <section class="graficos">
+                <div class="grafico-card">
+                    <h3>Grafico de Linha</h3>
+                    <canvas id="graficoLinha"></canvas>
+                </div>
+
+                <div class="grafico-card">
+                    <h3>Grafico Pizza</h3>
+                    <canvas id="graficoPizza"></canvas>
+                </div>
+
+                <div class="grafico-card">
+                    <h3>Grafico Radar</h3>
+                    <canvas id="graficoRadar"></canvas>
+                </div>
+            </section>
+        </section>
+
+        <section id="section-reports" class="page-section">
+            <header class="topbar">
+                <h2>Central de Relatorios</h2>
+            </header>
+
+            <div class="report-panel">
+                <h3>Novo direcionamento (apenas registro)</h3>
+                <form id="reportForm" class="report-form">
+                    <label>
+                        Tipo de relatorio
+                        <select id="reportType" required>
+                            <option value="">Selecione</option>
+                            <option value="Financeiro">Financeiro</option>
+                            <option value="Operacional">Operacional</option>
+                            <option value="Performance">Performance</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Taferas
+                        <input id="reportDestino" type="text" placeholder="Tarefas diárias" required>
+                    </label>
+
+                    <label>
+                        Canal
+                        <select id="reportCanal" required>
+                            <option value="Email">Email</option>
+                            <option value="WhatsApp">WhatsApp</option>
+                            <option value="Interno">Interno</option>
+                        </select>
+                    </label>
+
+                    <label class="report-resumo">
+                        Resumo
+                        <textarea id="reportResumo" rows="3" placeholder="Descreva o que foi feito..." required></textarea>
+                    </label>
+
+                    <button class="btn report-submit" type="submit">Salvar no relatorio</button>
+                </form>
+            </div>
+
+            <div class="report-panel">
+                <h3>Historico do que foi feito</h3>
+                <div class="table-wrap">
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Tipo</th>
+                                <th>Tarefas</th>
+                                <th>Canal</th>
+                                <th>Status</th>
+                                <th>Resumo</th>
+                                <th>Acoes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportHistoryBody"></tbody>
+                    </table>
+                </div>
+                <button class="btn report-clear" type="button" onclick="limparHistoricoRelatorios()">
+                    Limpar historico
+                </button>
+            </div>
+        </section>
+
+        <section id="section-sales" class="page-section">
+            <header class="topbar">
+                <h2>Relatorio de Vendas</h2>
+            </header>
+
+            <div class="sales-panel">
+                <h3>Novo registro de venda</h3>
+                <form id="salesForm" class="sales-form">
+                    <label>
+                        Data da venda
+                        <input id="salesDate" type="date" required>
+                    </label>
+
+                    <label>
+                        Produto
+                        <input id="salesProduct" type="text" placeholder="Nome do produto" required>
+                    </label>
+
+                    <label>
+                        Quantidade
+                        <input id="salesQuantity" type="number" min="1" step="1" required>
+                    </label>
+
+                    <label>
+                        Valor unitario
+                        <input id="salesUnitPrice" type="number" min="0" step="0.01" required>
+                    </label>
+
+                    <label>
+                        Cliente
+                        <input id="salesCustomer" type="text" placeholder="Nome do cliente" required>
+                    </label>
+
+                    <button class="btn sales-submit" type="submit">Salvar venda</button>
+                </form>
+            </div>
+
+            <div class="sales-panel">
+                <h3>Historico de vendas</h3>
+                <div class="table-wrap">
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Registro</th>
+                                <th>Data venda</th>
+                                <th>Produto</th>
+                                <th>Qtd</th>
+                                <th>Unitario</th>
+                                <th>Total</th>
+                                <th>Cliente</th>
+                            </tr>
+                        </thead>
+                        <tbody id="salesHistoryBody"></tbody>
+                    </table>
+                </div>
+                <button class="btn sales-clear" type="button" onclick="limparHistoricoVendas()">
+                    Limpar historico de vendas
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <script src="index.js"></script>
+</body>
+</html>
